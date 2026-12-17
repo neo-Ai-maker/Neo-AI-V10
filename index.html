@@ -1,0 +1,48 @@
+DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neo AI V10</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101114;color:white;font-family:Arial,sans-serif}
+header{padding:18px;background:#191b21;font-size:22px;font-weight:bold}
+#chat{height:75vh;overflow:auto;padding:16px}
+.message{padding:13px;margin:10px 0;border-radius:12px;white-space:pre-wrap}
+.user{background:#174c83;margin-left:35px}
+.neo{background:#242731;margin-right:35px}
+footer{position:fixed;bottom:0;width:100%;padding:12px;background:#191b21;display:flex;gap:8px}
+input{flex:1;min-width:0;padding:14px;border-radius:10px;border:0}
+button{padding:12px;border:0;border-radius:10px;background:#2878dc;color:white}
+</style>
+</head>
+<body>
+<header>✦ Neo AI V10</header>
+<div id="chat">
+<div class="message neo">Hello! I'm Neo AI V10.</div>
+</div>
+<footer>
+<input id="message" placeholder="Message Neo AI...">
+<button onclick="sendMessage()">Send</button>
+</footer>
+<script>
+async function sendMessage(){
+ const input=document.getElementById("message");
+ const chat=document.getElementById("chat");
+ const message=input.value.trim();
+ if(!message)return;
+
+ chat.innerHTML+=`<div class="message user"></div>`;
+ chat.lastElementChild.textContent=message;
+ input.value="";
+
+ const reply=document.createElement("div");
+ reply.className="message neo";
+ reply.textContent="Neo's backend is not connected yet.";
+ chat.appendChild(reply);
+ chat.scrollTop=chat.scrollHeight;
+}
+</script>
+</body>
+</html>
